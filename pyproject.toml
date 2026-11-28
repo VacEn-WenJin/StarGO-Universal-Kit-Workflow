@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stargo-universal-kit-workflow"
+version = "1.0.0"
+description = "Gaia open-cluster membership, CMD fitting and differential reddening"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "StarGO Universal Kit Workflow contributors"}]
+dependencies = ["numpy>=1.24", "pandas>=1.5", "scipy>=1.10", "astropy>=5.3"]
+
+[project.urls]
+Repository = "https://github.com/VacEn-WenJin/StarGO-Universal-Kit-Workflow"
+
+[project.optional-dependencies]
+training = ["torch>=2"]
+archive = ["pyvo>=1.5"]
+parquet = ["pyarrow>=12"]
+
+[project.scripts]
+sukw = "sukw.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
